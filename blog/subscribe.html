@@ -1,0 +1,69 @@
+---
+layout: default
+title: Subscribe
+description: Follow the blog in any RSS reader app. Copy the feed link once and new posts show up automatically.
+permalink: /blog/subscribe/
+---
+{%- assign feed_url = '/blog/feed.xml' | absolute_url -%}
+<section class="blog-hero">
+    <div class="container">
+        <div class="section-inner">
+            <p class="post-kicker">Blog &middot; Subscribe</p>
+            <h1>Get new posts in your reader</h1>
+            <p class="post-lede">The blog has an RSS feed: a link that reader apps check for new posts. Add it once and every new post lands in your reader. No account, no email, no tracking.</p>
+
+            <div class="subscribe-box">
+                <p class="subscribe-label">Feed link</p>
+                <div class="subscribe-row">
+                    <code id="feed-url">{{ feed_url }}</code>
+                    <button type="button" class="btn btn-primary" id="copy-feed">Copy link</button>
+                </div>
+                <p class="subscribe-status" id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <h2 class="subscribe-heading">How to add it</h2>
+            <ol class="subscribe-steps">
+                <li>Open a reader app, for example Feedly, Inoreader or NetNewsWire. Most have a free tier.</li>
+                <li>Look for <strong>Add</strong>, <strong>Follow</strong> or <strong>+</strong>.</li>
+                <li>Paste the feed link above. Many readers also accept just <code>{{ '/blog/' | absolute_url }}</code> and find the feed themselves.</li>
+            </ol>
+
+            <div class="notes-actions subscribe-actions">
+                <a href="{{ '/blog/' | relative_url }}" class="btn btn-secondary">Back to all posts</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    'use strict';
+    var btn = document.getElementById('copy-feed');
+    var url = document.getElementById('feed-url');
+    var status = document.getElementById('copy-status');
+    if (!btn || !url) return;
+
+    function selectUrl() {
+        var range = document.createRange();
+        range.selectNodeContents(url);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+    }
+
+    btn.addEventListener('click', function () {
+        var text = url.textContent.trim();
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+                status.textContent = 'Copied. Paste it into your reader app.';
+            }, function () {
+                selectUrl();
+                status.textContent = 'Press Ctrl+C (or Cmd+C) to copy the selected link.';
+            });
+        } else {
+            selectUrl();
+            status.textContent = 'Press Ctrl+C (or Cmd+C) to copy the selected link.';
+        }
+    });
+})();
+</script>

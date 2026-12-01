@@ -1,8 +1,9 @@
 # CLAUDE.md
 
 Personal portfolio for Irakoze Darlo (GitHub: massirr), served by GitHub
-Pages from the root of this repo. Plain static site — no build step, no
-framework, no dependencies.
+Pages from the root of this repo. The portfolio is plain static HTML/CSS/JS
+(no front matter, copied as-is); only the blog uses GitHub Pages' built-in
+Jekyll build. No framework, no npm, no dependencies to install.
 
 ## Files
 
@@ -12,16 +13,25 @@ framework, no dependencies.
 - `menu.js` + the `.menu-toggle` / `.page-menu` rules in `styles.css` — shared
   hamburger "Menu" button (far right of the top bar, after the icon links, both pages; labelled, solid ink): opens a flat dropdown to pick
   a page or section. On the portfolio it lists the sections plus a link to the
-  study notes; on the notes page it lists the marked slides.
-- `notes/hacking-ai-systems-class-1.html` — reading-notes page for the
-  Hacking AI Systems class 1 minipaper (study aid, blog-style summaries with
-  numbered source citations, a readiness checklist and three answer-note
-  boxes). Deliberately `noindex` and not in `sitemap.xml`; it is reachable
-  only through the Menu on the portfolio (owner's request, 2026-10-10), so
-  remove that menu entry if it should go private again. Uses `../styles.css`
-  plus `notes/notes.css` (layout only, same hard-shadow rules) and
-  `notes/notes.js` (read-ticks and note text in localStorage, copy and
-  download-as-.md buttons, menu highlight).
+  blog; on blog pages it lists the portfolio sections and the latest posts.
+- **Blog** (Jekyll, public, in the sitemap; added 2026-12-01, replacing the
+  old `notes/` Hacking AI Systems reading-notes page, which was deleted at
+  the owner's request). Topic for now: AI security / hacking news. Files:
+  - `_config.yml` — Jekyll config. Its `exclude:` list keeps `CLAUDE.md`,
+    `README.md` and `STYLEGUIDE.md` off the live site; **any new
+    private/internal `.md` file at the repo root must be added there**, or
+    GitHub Pages publishes it. Posts get `layout: post` via `defaults`.
+  - `_layouts/default.html` — shell for blog pages (navbar, Menu, footer,
+    `{% seo %}` and `{% feed_meta %}`). Icon/footer markup copied from
+    `index.html`; keep the two in sync if those change.
+  - `_layouts/post.html` — single post: date + read time, title,
+    description as lede, tags, body, numbered sources, back/older buttons.
+  - `blog/index.html` — post list (`/blog/`), cards reuse `.project-card`.
+  - `_posts/` — the posts. Blog styles live in `styles.css` under "Blog".
+  - `sitemap.xml` — Liquid template; lists home, `/blog/` and every post
+    automatically. RSS feed at `/blog/feed.xml` (jekyll-feed).
+  - Only use plugins GitHub Pages supports (currently jekyll-feed,
+    jekyll-seo-tag).
 - `assets/Irakoze-Darlo-CV.pdf` — downloadable CV, linked from the resume
   card in the Contact section (`.contact-resume`). Replace this file in
   place (same filename) when the owner sends an updated CV; no HTML/CSS
@@ -31,7 +41,46 @@ framework, no dependencies.
   Regenerate it whenever the CV PDF is replaced, or the preview goes
   stale.
 
-To preview locally, open `index.html` in a browser or run `python3 -m http.server`.
+To preview the portfolio, open `index.html` in a browser. The blog needs a
+Jekyll build: `bundle exec jekyll serve` with a Gemfile containing
+`gem "github-pages", group: :jekyll_plugins` (keep that Gemfile outside the
+repo or in `exclude`), or just push and check the deployed site / the
+repo's Actions tab for build errors.
+
+### Adding a blog post
+
+Create `_posts/YYYY-MM-DD-short-title-with-hyphens.md` (wrong date format =
+the post is skipped). A post dated in the future is not published until a
+build runs after that time. Front matter:
+
+```yaml
+---
+title: "Headline"
+date: 2026-12-01 09:00:00 +0100
+description: "One or two sentences; shown as lede, on the card and in search results."
+tags: [AI agents, Azure]
+cover: coral        # coral | apricot | rose | blue (card cover + heading markers)
+sources:
+  - title: "Source article title"
+    publisher: "Publisher"
+    date: 2026-11-25       # optional
+    url: "https://..."
+---
+```
+
+Body is Markdown with `## ` section headings (house structure: What
+happened / Why it matters / What to do / My takeaway). Cite with
+`[1](#s1)`, `[2](#s2)`; the number matches the position in `sources`, and
+it renders as a citation chip. Every factual claim gets a citation; where
+sources disagree, say so rather than picking one. No emojis.
+
+### Why `.nojekyll` was removed
+
+`.nojekyll` was added 2026-07-13 (commit f1a9dfb) only as a tidy-up, since
+the site was plain HTML and Jekyll had nothing to do. It was removed
+2026-12-01 to enable the blog. Side effect to remember: with Jekyll on,
+files and folders starting with `_` or `.` are not published, and root
+`.md` files are published unless listed in `exclude`.
 
 ## Current state
 

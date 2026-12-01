@@ -30,6 +30,11 @@ Jekyll build. No framework, no npm, no dependencies to install.
   - `_posts/` — the posts. Blog styles live in `styles.css` under "Blog".
   - `sitemap.xml` — Liquid template; lists home, `/blog/` and every post
     automatically. RSS feed at `/blog/feed.xml` (jekyll-feed).
+  - `blog/subscribe.html` (`/blog/subscribe/`) — what the "Subscribe via
+    RSS" link opens: explains RSS, copy-link button. Browsers show the raw
+    feed XML, and an XSLT-styled feed is not an option because Chrome
+    removed XSLT support (Chrome 158, Nov 2026), so do not link straight to
+    `feed.xml` from visible UI.
   - Only use plugins GitHub Pages supports (currently jekyll-feed,
     jekyll-seo-tag).
 - `assets/Irakoze-Darlo-CV.pdf` — downloadable CV, linked from the resume

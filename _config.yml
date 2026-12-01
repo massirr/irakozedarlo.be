@@ -1,0 +1,47 @@
+# Jekyll config. Only the blog uses Jekyll; index.html and the other
+# static files have no front matter, so they are copied as-is.
+title: Irakoze Darlo
+description: AI security news and notes from Irakoze Darlo, a data engineer in Brussels.
+url: https://irakozedarlo.be
+baseurl: ""
+lang: en
+timezone: Europe/Brussels
+author:
+  name: Irakoze Darlo
+
+# Posts live at /blog/<title>/
+permalink: /blog/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+# Every post uses the post layout, so a new post only needs front matter.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Only plugins GitHub Pages runs by default.
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: blog/feed.xml
+
+# Never publish these as pages. Without this list, GitHub Pages turns
+# every .md file into a public page (e.g. /CLAUDE.html, /README.html).
+exclude:
+  - CLAUDE.md
+  - README.md
+  - STYLEGUIDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - node_modules

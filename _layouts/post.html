@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- assign words = content | number_of_words -%}
+{%- assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+<section class="post">
+    <div class="container">
+        <article class="section-inner post-inner">
+            <header class="post-header">
+                <p class="post-kicker">
+                    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+                    <span aria-hidden="true">&middot;</span>
+                    {{ minutes }} min read
+                </p>
+                <h1>{{ page.title }}</h1>
+                {%- if page.description %}
+                <p class="post-lede">{{ page.description }}</p>
+                {%- endif %}
+                {%- if page.tags.size > 0 %}
+                <ul class="post-tags" aria-label="Tags">
+                    {%- for tag in page.tags %}
+                    <li class="tag">{{ tag }}</li>
+                    {%- endfor %}
+                </ul>
+                {%- endif %}
+            </header>
+
+            <div class="post-body post-body--{{ page.cover | default: 'blue' }}">
+                {{ content }}
+            </div>
+
+            {%- if page.sources.size > 0 %}
+            <footer class="post-sources">
+                <h2>Sources</h2>
+                <ol>
+                    {%- for s in page.sources %}
+                    <li id="s{{ forloop.index }}">
+                        <span class="source-num">{{ forloop.index }}</span>
+                        <div>
+                            <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.title }}</a>
+                            <p>{{ s.publisher }}{% if s.date %}, {{ s.date | date: "%-d %b %Y" }}{% endif %}</p>
+                        </div>
+                    </li>
+                    {%- endfor %}
+                </ol>
+            </footer>
+            {%- endif %}
+
+            <nav class="post-nav" aria-label="More posts">
+                <a href="{{ '/blog/' | relative_url }}" class="btn btn-primary">All posts</a>
+                {%- if page.previous %}
+                <a href="{{ page.previous.url | relative_url }}" class="btn btn-secondary">Older: {{ page.previous.title | truncate: 40 }}</a>
+                {%- endif %}
+            </nav>
+        </article>
+    </div>
+</section>

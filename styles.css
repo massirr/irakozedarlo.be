@@ -958,6 +958,300 @@ section {
 }
 
 /* ==========================================================================
+   Blog (Jekyll: _layouts/, blog/, _posts/). Only the outer .section-inner
+   owns a shadow; post cards reuse .project-card; everything else is flat.
+   ========================================================================== */
+.blog-page main {
+    padding-top: 64px;
+}
+
+.blog-page main section {
+    padding: 2.5rem 0;
+}
+
+a.nav-brand {
+    text-decoration: none;
+    display: inline-block;
+}
+
+.post-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+}
+
+.blog-hero h1,
+.post-header h1 {
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 20ch;
+    margin: 0.75rem 0 1rem;
+    overflow-wrap: break-word;
+}
+
+.post-lede {
+    font-size: 1.1rem;
+    font-weight: 600;
+    max-width: 62ch;
+}
+
+.blog-feed {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+}
+
+.blog-feed a {
+    color: var(--ink);
+}
+
+/* Post list */
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.project-image--blue { background: var(--paper-strong); }
+
+.post-card-cover {
+    flex-direction: column;
+    gap: 0.15rem;
+    height: 120px;
+}
+
+.post-card-day {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.post-card-month {
+    font-size: 0.8rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.post-card .project-info h3 {
+    overflow-wrap: break-word;
+}
+
+/* Single post */
+.post-inner {
+    min-width: 0;
+}
+
+.post-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.25rem;
+}
+
+.post-body {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+    border-top: var(--border-hard);
+    min-width: 0;
+}
+
+.post-body > * {
+    max-width: 68ch;
+}
+
+.post-body h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    margin: 2rem 0 0.75rem;
+}
+
+.post-body h2:first-child {
+    margin-top: 0;
+}
+
+/* Small square marker on each heading; hue set per post via `cover:` */
+.post-body h2::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    flex: none;
+    background: var(--paper-strong);
+}
+
+.post-body--coral h2::before { background: var(--accent-coral); }
+.post-body--apricot h2::before { background: var(--accent-apricot); }
+.post-body--rose h2::before { background: var(--accent-rose); }
+
+.post-body p,
+.post-body li {
+    overflow-wrap: break-word;
+}
+
+.post-body p + p,
+.post-body p + ul,
+.post-body p + ol,
+.post-body ul + p,
+.post-body ol + p {
+    margin-top: 0.85rem;
+}
+
+.post-body ul,
+.post-body ol {
+    padding-left: 1.4rem;
+}
+
+.post-body li + li {
+    margin-top: 0.45rem;
+}
+
+.post-body a {
+    color: var(--ink);
+    font-weight: 650;
+}
+
+.post-body code {
+    font-size: 0.9em;
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    padding: 0 0.3em;
+    overflow-wrap: anywhere;
+}
+
+.post-body blockquote {
+    background: #fff;
+    border: var(--border-hard);
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+}
+
+/* Citation chips: write [1](#s1) in a post */
+.post-body a[href^="#s"] {
+    display: inline-block;
+    min-width: 1.35em;
+    padding: 0 0.3em;
+    margin-left: 0.1em;
+    background: var(--accent);
+    border: 1.5px solid var(--ink);
+    font-size: 0.7em;
+    font-weight: 800;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: super;
+    transition: background-color 0.18s ease;
+}
+
+.post-body a[href^="#s"]:hover {
+    background: var(--ink);
+    color: var(--paper-strong);
+}
+
+/* Sources: flat white blocks, numbered */
+.post-sources {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: var(--border-hard);
+}
+
+.post-sources h2 {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.9rem;
+}
+
+.post-sources ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 14px;
+}
+
+.post-sources li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 0.9rem;
+    background: #fff;
+    border: var(--border-hard);
+    scroll-margin-top: 90px;
+}
+
+.post-sources li:target {
+    background: var(--accent);
+}
+
+.post-sources li > div {
+    min-width: 0;
+}
+
+.post-sources .source-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--ink);
+    color: var(--paper-strong);
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+.post-sources a {
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.post-sources p {
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+}
+
+.post-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 16px;
+    margin-top: 2.5rem;
+}
+
+.post-body a:focus-visible,
+.post-sources a:focus-visible,
+.blog-feed a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    .post-nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .post-nav .btn {
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
    Responsive — at 720px, shadows step down 7px → 5px
    ========================================================================== */
 @media (max-width: 720px) {

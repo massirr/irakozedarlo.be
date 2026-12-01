@@ -1,1 +1,1 @@
-# understanding code and questioning life more.
+# understanding code & AI and questioning life more.

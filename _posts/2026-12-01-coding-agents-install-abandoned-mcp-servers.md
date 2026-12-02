@@ -43,6 +43,28 @@ This is a supply-chain problem with a new twist. We used to worry about humans c
 - **Keep an approved list.** Glow's advice is to approve one official server per service and stop agents from adding others [1](#s1).
 - **Review what your agent installs.** Treat an agent-written config file like a pull request from a new colleague: read it before you merge it.
 
+## Try it yourself
+
+I turned the first tip into a small script: <a href="/assets/tools/check-mcp-servers.mjs" download>check-mcp-servers.mjs</a>. It looks in the usual MCP config files for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf and Codex CLI. For each server started with `npx`, it asks npm whether the package is deprecated.
+
+You need Node 18 or newer (if you run MCP servers with `npx`, you already have it). Download the file, then run:
+
+```bash
+node check-mcp-servers.mjs
+```
+
+You can also pass a config file it doesn't know about: `node check-mcp-servers.mjs path/to/config.json`.
+
+When I tested it on a sample config, npm itself confirmed the problem from this post. The archived servers come back flagged:
+
+```text
+  DEPRECATED  puppeteer   @modelcontextprotocol/server-puppeteer@2025.5.12
+              npm says: Archived and unmaintained; no security guarantees.
+  OK          filesystem  @modelcontextprotocol/server-filesystem@2.4.1
+```
+
+It only reads your config files and sends package names to the npm registry, never file contents or API keys. Servers run with Docker or a local script are listed as skipped, so check those yourself.
+
 ## My takeaway
 
 "The agent set it up and it works" is not the same as "it's safe". Agents learn from old data, so they tend to install old software. If you let an agent touch your tooling, the boring review step is now part of the job.

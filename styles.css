@@ -1044,9 +1044,13 @@ a.nav-brand {
     overflow-wrap: break-word;
 }
 
-/* Single post */
+/* Single post: a centred reading column. The card is sized to a
+   comfortable line length so the text fills it instead of leaving the
+   right half of a full-width card empty on wide screens. */
 .post-inner {
     min-width: 0;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
 .post-tags {
@@ -1065,7 +1069,7 @@ a.nav-brand {
 }
 
 .post-body > * {
-    max-width: 68ch;
+    max-width: 100%;
 }
 
 .post-body h2 {
@@ -1134,6 +1138,27 @@ a.nav-brand {
     border: var(--border-hard);
     padding: 1rem 1.25rem;
     margin: 1.25rem 0;
+}
+
+/* Code blocks in posts: one flat ink-bordered block, scrolls sideways
+   inside itself instead of wrapping command lines */
+.post-body pre {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    background: #fff;
+    border: var(--border-hard);
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.post-body pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: inherit;
+    white-space: pre;
+    overflow-wrap: normal;
 }
 
 /* Tables in posts: flat, ink grid; scroll inside the post if too wide */

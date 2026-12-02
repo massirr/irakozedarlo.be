@@ -35,6 +35,12 @@ Jekyll build. No framework, no npm, no dependencies to install.
     feed XML, and an XSLT-styled feed is not an option because Chrome
     removed XSLT support (Chrome 158, Nov 2026), so do not link straight to
     `feed.xml` from visible UI.
+  - `assets/tools/check-mcp-servers.mjs` — downloadable companion script for
+    the MCP post ("Try it yourself" section): scans common MCP config files
+    and asks the npm registry whether each `npx` server package is
+    deprecated. Node 18+, no dependencies. Exit 0 clean / 1 deprecated
+    found / 2 error. Tested 2026-12-02 against sample configs (Claude
+    Desktop, `.mcp.json`, Cursor incl. Windows `cmd /c`, Codex TOML).
   - Only use plugins GitHub Pages supports (currently jekyll-feed,
     jekyll-seo-tag).
 - `assets/Irakoze-Darlo-CV.pdf` — downloadable CV, linked from the resume

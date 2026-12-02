@@ -26,7 +26,10 @@ Jekyll build. No framework, no npm, no dependencies to install.
     `index.html`; keep the two in sync if those change.
   - `_layouts/post.html` — single post: date + read time, title,
     description as lede, tags, body, numbered sources, back/older buttons.
-  - `blog/index.html` — post list (`/blog/`), cards reuse `.project-card`.
+  - `blog/index.html` — post list (`/blog/`): compact flat rows (`.post-row`,
+    date square in the post's cover hue, title, 2-line description, tags)
+    grouped by month. Rows replaced big cards on 2026-12-02 (owner: cards
+    too big once posts pile up); do not go back to cover cards.
   - `_posts/` — the posts. Blog styles live in `styles.css` under "Blog".
   - `sitemap.xml` — Liquid template; lists home, `/blog/` and every post
     automatically. RSS feed at `/blog/feed.xml` (jekyll-feed).

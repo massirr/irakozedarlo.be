@@ -1011,37 +1011,130 @@ a.nav-brand {
     color: var(--ink);
 }
 
-/* Post list */
-.post-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 20px;
-}
-
+/* Post list: compact rows grouped by month, so the page stays short as
+   posts pile up. Rows are flat (border, no shadow) because they sit inside
+   the shadowed .section-inner panel. */
 .project-image--blue { background: var(--paper-strong); }
 
-.post-card-cover {
-    flex-direction: column;
-    gap: 0.15rem;
-    height: 120px;
+.post-month {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin: 2rem 0 0.75rem;
 }
 
-.post-card-day {
-    font-size: 2.6rem;
+.post-month:first-of-type {
+    margin-top: 0;
+}
+
+.post-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+}
+
+.post-row {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    background: #fff;
+    border: var(--border-hard);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.post-row:hover {
+    transform: translateY(-2px);
+    background: var(--accent);
+}
+
+.post-row:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.post-row-date {
+    flex: none;
+    width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: var(--border-hard);
+}
+
+.post-row-day {
+    font-size: 1.6rem;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
 }
 
-.post-card-month {
-    font-size: 0.8rem;
+.post-row-month {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
     font-weight: 650;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
 
-.post-card .project-info h3 {
+.post-row-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+}
+
+.post-row-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.25;
     overflow-wrap: break-word;
+}
+
+.post-row-desc {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.post-row-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.15rem;
+}
+
+.post-row-tags .tag {
+    font-size: 0.68rem;
+    padding: 0.15rem 0.45rem;
+}
+
+@media (max-width: 480px) {
+    .post-row-date {
+        width: 56px;
+    }
+
+    .post-row-day {
+        font-size: 1.3rem;
+    }
+
+    .post-row-text {
+        padding: 0.7rem 0.75rem;
+    }
+
+    .post-row-tags {
+        display: none;
+    }
 }
 
 /* Single post: a centred reading column. The card is sized to a

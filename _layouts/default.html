@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% seo %}
     {% feed_meta %}
-    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+    {%- comment -%} ?v=<build time>: each deploy gets a new URL, so a browser
+         never pairs a fresh page with a cached old stylesheet. {%- endcomment %}
+    {%- assign v = site.time | date: '%s' %}
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ v }}">
 </head>
 <body class="blog-page">
     <nav class="navbar">
@@ -69,6 +72,6 @@
         </div>
     </footer>
 
-    <script src="{{ '/menu.js' | relative_url }}"></script>
+    <script src="{{ '/menu.js' | relative_url }}?v={{ v }}"></script>
 </body>
 </html>

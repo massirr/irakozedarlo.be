@@ -24,6 +24,11 @@ Jekyll build. No framework, no npm, no dependencies to install.
   - `_layouts/default.html` — shell for blog pages (navbar, Menu, footer,
     `{% seo %}` and `{% feed_meta %}`). Icon/footer markup copied from
     `index.html`; keep the two in sync if those change.
+    It loads `styles.css` and `menu.js` with `?v=<build time>` so every
+    deploy gets fresh URLs. Without it, GitHub Pages' ~10-minute browser
+    cache served new pages with the old stylesheet right after a deploy
+    (seen 2026-12-02: the new post list showed as unstyled blue links).
+    `index.html` is copied as-is, so it has no version query.
   - `_layouts/post.html` — single post: date + read time, title,
     description as lede, tags, body, numbered sources, back/older buttons.
   - `blog/index.html` — post list (`/blog/`): compact flat rows (`.post-row`,

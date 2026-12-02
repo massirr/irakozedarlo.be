@@ -31,6 +31,9 @@ description: AI security news, explained in plain language. What happened, why i
                             <span class="post-row-month">{{ post.date | date: "%b" }}</span>
                         </span>
                         <span class="post-row-text">
+                            {%- if post.series and site.data.series[post.series] %}
+                            <span class="post-row-series">{{ site.data.series[post.series].title }} &middot; Part {{ post.part }}</span>
+                            {%- endif %}
                             <span class="post-row-title">{{ post.title }}</span>
                             <span class="post-row-desc">{{ post.description }}</span>
                             <span class="post-row-tags">

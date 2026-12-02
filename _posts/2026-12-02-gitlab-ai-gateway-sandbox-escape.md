@@ -32,11 +32,11 @@ GitLab had already patched the gateways it hosts. If you use GitLab.com, GitLab 
 
 If you run **your own AI Gateway**, you do. The fixed gateway versions are [4](#s4):
 
-| Running | Upgrade to |
+| If your gateway runs | What to do |
 |---|---|
-| 18.1.6 to 19.2.3 | 19.2.4 |
-| 19.3.0 to 19.3.1 | 19.3.2 |
-| 19.4.0 | 19.4.1 |
+| 18.1.6 to 19.2.3 | Upgrade to 19.2.4 |
+| 19.3.0 to 19.3.1 | Upgrade to 19.3.2 |
+| 19.4.0 | Upgrade to 19.4.1 |
 
 One catch: the gateway is deployed separately (its own image or Helm chart), so **upgrading GitLab itself does not upgrade the gateway** [4](#s4). Check the gateway's version on its own.
 

@@ -1090,6 +1090,17 @@ a.nav-brand {
     padding: 0.85rem 1rem;
 }
 
+.post-row-series {
+    align-self: flex-start;
+    padding: 0.1rem 0.45rem;
+    background: var(--ink);
+    color: var(--paper-strong);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
 .post-row-title {
     font-size: 1.05rem;
     font-weight: 800;
@@ -1134,6 +1145,42 @@ a.nav-brand {
 
     .post-row-tags {
         display: none;
+    }
+
+    /* Post tables stack on phones: each row becomes a block headed by its
+       first cell. Cells name their own source, so the column headers can go. */
+    .post-inner .post-body table,
+    .post-inner .post-body tbody,
+    .post-inner .post-body tr,
+    .post-inner .post-body td {
+        display: block;
+        width: 100%;
+    }
+
+    .post-body thead {
+        display: none;
+    }
+
+    .post-body tr {
+        border: 1.5px solid var(--ink);
+    }
+
+    .post-body tr + tr {
+        border-top: 0;
+    }
+
+    .post-body td {
+        border: 0;
+        min-width: 0;
+    }
+
+    .post-body td:first-child {
+        background: var(--accent);
+        font-weight: 800;
+    }
+
+    .post-body td + td {
+        border-top: 1px solid rgba(22, 25, 30, 0.2);
     }
 }
 
@@ -1254,6 +1301,47 @@ a.nav-brand {
     overflow-wrap: normal;
 }
 
+/* Series box on a post: flat block listing every part */
+.post-series {
+    margin-top: 1.75rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: var(--border-hard);
+    min-width: 0;
+}
+
+.post-series-label {
+    font-size: 0.8rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    margin-bottom: 0.5rem;
+}
+
+.post-series ol {
+    padding-left: 1.4rem;
+    font-size: 0.9rem;
+}
+
+.post-series li + li {
+    margin-top: 0.3rem;
+}
+
+.post-series a {
+    color: var(--ink);
+    font-weight: 650;
+}
+
+.post-series a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+.post-series [aria-current] {
+    font-weight: 800;
+}
+
 /* Tables in posts: flat, ink grid; scroll inside the post if too wide */
 .post-body table {
     display: block;
@@ -1271,7 +1359,14 @@ a.nav-brand {
     border: 1.5px solid var(--ink);
     padding: 0.5rem 0.8rem;
     text-align: left;
-    overflow-wrap: anywhere;
+    vertical-align: top;
+    /* break-word, not anywhere: only splits a word that cannot fit at all */
+    overflow-wrap: break-word;
+}
+
+.post-body th:first-child,
+.post-body td:first-child {
+    min-width: 7.5em;
 }
 
 .post-body th {

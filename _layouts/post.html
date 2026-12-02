@@ -25,6 +25,19 @@ layout: default
                 {%- endif %}
             </header>
 
+            {%- if page.series and site.data.series[page.series] %}
+            {%- assign series = site.data.series[page.series] %}
+            {%- assign parts = site.posts | where: "series", page.series | sort: "part" %}
+            <nav class="post-series" aria-label="Series: {{ series.title }}">
+                <p class="post-series-label">Series &middot; {{ series.title }} &middot; Part {{ page.part }} of {{ parts.size }}</p>
+                <ol>
+                    {%- for p in parts %}
+                    <li>{% if p.url == page.url %}<span aria-current="page">{{ p.title }}</span>{% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>
+                    {%- endfor %}
+                </ol>
+            </nav>
+            {%- endif %}
+
             <div class="post-body post-body--{{ page.cover | default: 'blue' }}">
                 {{ content }}
             </div>

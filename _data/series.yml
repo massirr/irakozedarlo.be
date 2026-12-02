@@ -1,0 +1,5 @@
+# Post series. A post joins one with front matter `series: <key>` and
+# `part: <number>`; the post layout then shows a box linking every part.
+hacking-ai-systems:
+  title: "Hacking AI Systems"
+  description: "Case studies from a course on AI security: three incidents where AI models under test reached real systems, what they have in common, and how AI is changing attacks."

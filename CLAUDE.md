@@ -26,7 +26,10 @@ Jekyll build. No framework, no npm, no dependencies to install.
     `index.html`; keep the two in sync if those change.
   - `_layouts/post.html` — single post: date + read time, title,
     description as lede, tags, body, numbered sources, back/older buttons.
-  - `blog/index.html` — post list (`/blog/`), cards reuse `.project-card`.
+  - `blog/index.html` — post list (`/blog/`): compact flat rows (`.post-row`,
+    date square in the post's cover hue, title, 2-line description, tags)
+    grouped by month. Rows replaced big cards on 2026-12-02 (owner: cards
+    too big once posts pile up); do not go back to cover cards.
   - `_posts/` — the posts. Blog styles live in `styles.css` under "Blog".
   - `sitemap.xml` — Liquid template; lists home, `/blog/` and every post
     automatically. RSS feed at `/blog/feed.xml` (jekyll-feed).
@@ -84,6 +87,22 @@ happened / Why it matters / What to do / My takeaway). Cite with
 `[1](#s1)`, `[2](#s2)`; the number matches the position in `sources`, and
 it renders as a citation chip. Every factual claim gets a citation; where
 sources disagree, say so rather than picking one. No emojis.
+
+### Series and case-study posts
+
+A post can belong to a series: add `series: <key>` and `part: <n>` to its
+front matter, where `<key>` is defined in `_data/series.yml` (title +
+description). The post layout then shows a "Series · Part n of N" box
+linking every part, and the blog list shows a series chip on the row.
+
+Current series: `hacking-ai-systems` (5 parts, 2026-12-02), built from the
+owner's course slides 35-38 and 46-47 and the sources of the deleted class
+notes page (recoverable with `git show e863e1d^:notes/hacking-ai-systems-class-1.html`).
+Case-study posts (parts 1-3) use the slides' headings instead of the news
+structure: What happened / Compare the interpretations / Outside views /
+Takeaways. "Compare the interpretations" works best as a table (question,
+one account, another account). The minipaper's own reflection on how the
+owner searched is the owner's to write; do not write it for him.
 
 ### Why `.nojekyll` was removed
 

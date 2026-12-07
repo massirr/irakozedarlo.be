@@ -3,3 +3,6 @@
 hacking-ai-systems:
   title: "Hacking AI Systems"
   description: "Case studies from a course on AI security: three incidents where AI models under test reached real systems, what they have in common, and how AI is changing attacks."
+hacking-ai-systems-v2:
+  title: "Hacking AI Systems"
+  description: "Case studies from a course on AI security: three incidents where AI models under test reached real systems, what they have in common, and how AI is changing attacks."
